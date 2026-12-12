@@ -12,7 +12,7 @@
 
       <section>
         <h2>Notes</h2>
-        <form id="note-form">
+        <form id="note-form" novalidate>
           <input id="note-title" placeholder="Title" required />
           <input id="note-content" placeholder="Content" required />
           <button type="submit">Add</button>
@@ -21,6 +21,7 @@
           <input id="note-search" placeholder="Search" />
           <button id="note-search-btn">Search</button>
         </div>
+        <p id="note-msg" class="msg" role="status" aria-live="polite"></p>
         <ul id="notes"></ul>
       </section>
 

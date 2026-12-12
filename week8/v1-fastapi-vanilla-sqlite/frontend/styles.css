@@ -8,3 +8,8 @@ button{padding:.5rem .8rem;border:1px solid #ccc;border-radius:4px;background:#f
 ul{list-style:disc;padding-left:1.25rem}
 
 
+#notes li{margin:.35rem 0;display:flex;gap:.4rem;align-items:center}
+#notes li .note-text{flex:1}
+.msg{min-height:1.2em;margin:.25rem 0;font-size:.9rem}
+.msg-success{color:#1a7f37}
+.msg-error{color:#cf222e}
