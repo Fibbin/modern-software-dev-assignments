@@ -80,20 +80,52 @@ c. Approximate time-to-first-run and time-to-feature metrics:
 ```
 APP DETAILS:
 ===============
-Folder name: TODO
-AI app generation platform: TODO
-Tech Stack: TODO
-Persistence: TODO
-Frameworks/Libraries Used: TODO
+Folder name: v2-bolt-react-supabase
+AI app generation platform: bolt.new（免费版；初始 prompt 见 prompt.md，中文对照 prompt_zh.md）
+Tech Stack: 前端 React + TypeScript（Vite）；没有自写后端（BaaS），前端用 supabase-js 直连 Supabase
+Persistence: Supabase（托管的 Postgres）；表结构、约束、RLS 都在 supabase/migrations/ 的 SQL 里
+Frameworks/Libraries Used: React 18, Vite, @supabase/supabase-js, Tailwind CSS（Bolt 模板自带）
 (Optional but recommended) Screenshots of core flows: TODO
+
+说明：
+- 没有登录，所有访客共享同一份笔记；数据库开了 RLS，对 anon 角色放行增删改查。
+  这和 v1 一样开放（v1 任何人都能调 DELETE /notes/{id}），只是规则写在数据库里，以后加登录只需改 policy。
+- 后端校验由数据库的 CHECK 约束完成（trim(title) <> ''），拒绝时返回的是约束错误，不是 v1 的 422。
+- 和 v1 的小差异：按钮和提示文字是英文；一次只能编辑一行（v1 可以同时编辑多行）。
 
 REFLECTIONS:
 ===============
-a. Issues encountered per stack and how you resolved them: TODO
+a. Issues encountered per stack and how you resolved them:
+- Bolt 默认给项目开了它自己的数据库（Bolt Cloud），尽管 prompt 写了"不要用 Bolt 自带的数据库"。
+  → 不在 Bolt 里切换，而是导出代码，在自己的 Supabase 项目的 SQL Editor 里运行 migration，
+  本地 .env 换成自己项目的 URL 和 anon key。代码一行没改就连上了——BaaS 的连接只取决于 .env。
+- Supabase 的权限有两层：GRANT（anon 能不能碰这张表）和 RLS policy（能操作哪些行），两层都放行才行。
+  新建项目时没勾"自动给新表开放 API 权限"，所以在 prompt 里要求 migration 显式写 grant。
+- 仓库根目录的 .gitignore 有一条 Python 模板留下的 lib/，把 React 的 src/lib/supabase.ts 也忽略了，
+  本地能跑，但提交后别人 clone 下来会缺文件。→ 在 v2 的 .gitignore 里加 !src/lib/ 重新包含。
+  提交前检查 git status 列出的文件时才发现。
+- Bolt 导出的 zip 多套了一层 project/ 文件夹 → 挪到版本文件夹下，与 v1 结构一致。
+- 担心智能应用控制会拦 esbuild / rollup 的原生二进制，但这次 npm install 和 npm run dev 都正常。
 
-b. Prompting (e.g. what required additional guidance; what worked poorly/wel): TODO
+b. Prompting (e.g. what required additional guidance; what worked poorly/wel):
+- 免费版额度有限，所以 prompt 按"目的 / 数据模型 / 页面 / 用户流程 / 约束 / 设计 / 完成标准"
+  一次写全，一轮就生成了能用的版本，没有再迭代。
+- 数据模型直接贴 SQL 而不是用文字描述："不能为空"用文字可能被理解成 not null，
+  SQL 的 check (trim(title) <> '') 只有一种理解。Bolt 原样保留了约束。
+- 写"页面"时对照 v1 截图，发现 v1 页面上的 Search 和 Action Items 不属于 App Concept，
+  没写进 prompt；否则 v2 会多出功能，三个版本就不一致了。
+- 把上周学到的审查要点直接写成约束：supabase-js 出错不抛异常要检查 error；
+  update/delete 后接 .select()，影响 0 行也算失败（被 RLS 拒绝时可能不报错）。生成的代码都照做了。
+- "完成标准"里写了可验证的条件（断网删除要回到原位置、绕过前端的空格数据也被数据库拒绝），
+  手动测试时直接照着测：DevTools 切 Offline 测回滚，SQL Editor 直接 insert 测 CHECK 约束。
+- 做得不好的地方：明确写了的指令（不用 Bolt 数据库）仍然被平台默认流程盖过。
+  教训：平台层面的默认设置，光靠 prompt 不一定管得住，要生成后检查。
 
-c. Approximate time-to-first-run and time-to-feature metrics: TODO
+c. Approximate time-to-first-run and time-to-feature metrics:
+- 写 prompt：约 TODO 小时（大部分时间在学 SQL 约束、RLS、anon key 等概念）。
+- Bolt 生成到 preview 能用：约 TODO 分钟（一轮生成，所有功能一次到位）。
+- 导出 + 接自己的 Supabase + npm install 到本地第一次运行：约 TODO 分钟。
+- 审查代码 + 10 项手动测试：约 TODO 分钟。
 ```
 
 ## Version #3 Description
