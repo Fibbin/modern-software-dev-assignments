@@ -122,10 +122,11 @@ b. Prompting (e.g. what required additional guidance; what worked poorly/wel):
   教训：平台层面的默认设置，光靠 prompt 不一定管得住，要生成后检查。
 
 c. Approximate time-to-first-run and time-to-feature metrics:
-- 写 prompt：约 TODO 小时（大部分时间在学 SQL 约束、RLS、anon key 等概念）。
-- Bolt 生成到 preview 能用：约 TODO 分钟（一轮生成，所有功能一次到位）。
-- 导出 + 接自己的 Supabase + npm install 到本地第一次运行：约 TODO 分钟。
-- 审查代码 + 10 项手动测试：约 TODO 分钟。
+- 写 prompt：约 3 小时（大部分时间在学 SQL 约束、RLS、anon key 等概念）。
+- Bolt 生成到 preview 能用：约 5 分钟（一轮生成，所有功能一次到位）。
+- 导出 + 接自己的 Supabase + npm install 到本地第一次运行：约 15 分钟。
+- 审查代码 + 10 项手动测试 + 提交：约 20 分钟。
+（以上按文件时间戳和 git 提交时间推算。）
 ```
 
 ## Version #3 Description
