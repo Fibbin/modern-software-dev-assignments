@@ -1,0 +1,90 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modern Software Dev Starter</title>
+  <style>
+    body {
+      margin: 0;
+      background: #ececec;
+      color: #222;
+      font-family: system-ui, "Segoe UI", sans-serif;
+    }
+    main {
+      box-sizing: border-box;
+      width: 720px;
+      max-width: calc(100% - 32px);
+      margin: 32px auto;
+      padding: 24px;
+      background: #fff;
+      border: 1px solid #ccc;
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+    .form-row,
+    .note-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin: 0 0 8px;
+    }
+    input[type="text"] {
+      flex: 1;
+      min-width: 0;
+      padding: 6px 8px;
+      border: 1px solid #aaa;
+      font: inherit;
+    }
+    button {
+      flex: none;
+      padding: 6px 12px;
+      background: #fff;
+      border: 1px solid #888;
+      font: inherit;
+      cursor: pointer;
+    }
+    button:disabled {
+      cursor: default;
+      opacity: 0.55;
+    }
+    .note-text {
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    #message {
+      min-height: 1.4em;
+      margin: 0 0 12px;
+    }
+    #message.success { color: #0b6b0b; }
+    #message.error { color: #a40000; }
+  </style>
+</head>
+<body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+  <main>
+    <h1>Modern Software Dev Starter</h1>
+    <form id="create-form" class="form-row"
+          hx-post="{% url 'note-create' %}"
+          hx-target="#notes"
+          hx-swap="afterbegin"
+          hx-disabled-elt="find button[type='submit']">
+      <input type="text" name="title" placeholder="Title" aria-label="Title" autocomplete="off">
+      <input type="text" name="content" placeholder="Content" aria-label="Content" autocomplete="off">
+      <button type="submit">Add</button>
+    </form>
+    <p id="message" role="status"></p>
+    <div id="notes">
+      {% for note in notes %}
+        {% include "notes/note_row.html" %}
+      {% endfor %}
+    </div>
+  </main>
+  <script src="https://unpkg.com/htmx.org@2.0.4/dist/htmx.min.js"></script>
+  <script src="{% static 'notes/app.js' %}"></script>
+</body>
+</html>

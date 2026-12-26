@@ -1,0 +1,16 @@
+<form id="note-{{ note.id }}" class="note-row"
+      data-edit-form
+      hx-post="{% url 'note-update' note.id %}"
+      hx-target="this"
+      hx-swap="outerHTML"
+      hx-disabled-elt="find button[type='submit']">
+  <input type="text" name="title" value="{{ note.title }}" aria-label="Title" autocomplete="off">
+  <input type="text" name="content" value="{{ note.content }}" aria-label="Content" autocomplete="off">
+  <button type="submit">Save</button>
+  <button type="button"
+          data-cancel
+          hx-get="{% url 'note-view' note.id %}"
+          hx-target="#note-{{ note.id }}"
+          hx-swap="outerHTML"
+          hx-disabled-elt="this">Cancel</button>
+</form>

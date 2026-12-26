@@ -1,0 +1,12 @@
+<article id="note-{{ note.id }}" class="note-row">
+  <span class="note-text">{{ note.title }}: {{ note.content }}</span>
+  <button type="button"
+          data-edit
+          hx-get="{% url 'note-edit' note.id %}"
+          hx-target="#note-{{ note.id }}"
+          hx-swap="outerHTML">Edit</button>
+  <button type="button"
+          data-delete
+          hx-post="{% url 'note-delete' note.id %}"
+          hx-swap="none">Delete</button>
+</article>

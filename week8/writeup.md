@@ -133,18 +133,46 @@ c. Approximate time-to-first-run and time-to-feature metrics:
 ```
 APP DETAILS:
 ===============
-Folder name: TODO
-AI app generation platform: TODO
-Tech Stack: TODO
-Persistence: TODO
-Frameworks/Libraries Used: TODO
+Folder name: v3-django-cursor
+AI app generation platform: Cursor（Agent 模式，模型 Grok 4.7；初始 prompt 见 prompt.md）
+Tech Stack: Django 全栈，服务端渲染模板；交互用 htmx 加一小段原生 JS（无构建工具，不需要 Node）
+Persistence: SQLite（文件 db.sqlite3，表结构和约束由 Django migration 创建）
+Frameworks/Libraries Used: Django 6.1, htmx 2.0.4（CDN）；测试用 Django 自带的 test runner
 (Optional but recommended) Screenshots of core flows: TODO
+
+说明：
+- 三个版本最本质的区别是"HTML 在哪里生成"：v1 是浏览器里的原生 JS，v2 是浏览器里的 React，
+  v3 是服务器上的 Django 模板，htmx 只负责把服务器返回的 HTML 片段换进页面。
+- 代价：v3 点 Edit 和 Cancel 都要请求一次服务器，因为那一行的模板在服务器上；
+  v1 的数据和渲染逻辑都在浏览器里，Cancel 不用发请求。
+- 校验有三层：浏览器 JS、Django Form（失败返回 422）、数据库 CheckConstraint。
+- 按钮和提示文字是英文，与 v2 一致（v1 是中文）。
 
 REFLECTIONS:
 ===============
-a. Issues encountered per stack and how you resolved them: TODO
+a. Issues encountered per stack and how you resolved them:
+- 连点两次 Add：笔记只新建了一条，却显示"不能为空"。原因是 htmx 让第二次提交排队，
+  等第一次成功并清空输入框后才执行，于是校验到的是空内容。
+  → 给新建表单加 hx-disabled-elt，请求进行中让 Add 按钮失效。
+- 点 Cancel 时控制台报错：htmx 的属性会从父元素继承，Cancel 继承了编辑表单的 hx-disabled-elt，
+  在自己内部找不到 Save 按钮。→ 给 Cancel 单独写 hx-disabled-elt="this"。
+- 生成的 README 缺少 prerequisites 和生成后修改的说明 → 补上；删掉没用到的 notes/admin.py。
+- 已知限制：SQLite 的 TRIM() 只去空格，不去 tab 和换行。绕过表单直接写数据库时，
+  只含 tab 的标题能存进去；页面上的正常操作会被浏览器和 Django Form 拦住。
 
-b. Prompting (e.g. what required additional guidance; what worked poorly/wel): TODO
+b. Prompting (e.g. what required additional guidance; what worked poorly/wel):
+- 沿用 v2 的 prompt 结构，一轮生成就可用，中途没有追加 prompt 或手动干预。
+- 把环境限制写进 prompt（智能应用控制会拦未签名的 exe，所以一律用 python -m，不用 django-admin），
+  生成过程中没有再遇到 v1 那样的拦截问题。
+- 点明新版本的 API 变化：CheckConstraint 要用 condition=，旧参数 check= 在 Django 6.0 已删除。
+  生成的代码用对了。
+- 乐观删除写明"先隐藏，不要从 DOM 移除"，失败时重新显示就自然回到原位置，不用记下标。
+- 把失败分成"服务器返回错误"和"网络没有响应"两种写清楚，生成的代码两种都处理了。
+- 不足：prompt 只要求 Save 在请求中失效，没有对 Add 提同样的要求，结果连点的 bug 正好出在 Add 上。
+  教训：同一条规则适用于几个操作时，要逐个写明，AI 不一定会自己推广。
 
-c. Approximate time-to-first-run and time-to-feature metrics: TODO
+c. Approximate time-to-first-run and time-to-feature metrics:
+- 写 prompt（含学习 Django 结构和 htmx）：约 10 分钟。
+- Cursor 生成到可用：约 10 分钟（一轮生成，所有功能一次到位）。
+- 审查代码、测试和修复（用 Claude Code 辅助）：约 7 分钟。
 ```
