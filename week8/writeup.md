@@ -9,11 +9,11 @@ Fill out all of the `TODO`s in this file.
 
 ## Submission Details
 
-Name: **TODO** \
-SUNet ID: **TODO** \
-Citations: **TODO**
+Name: Fibbin \
+SUNet ID: N/A (self-study) \
+Citations: Claude Code (version 1, code review, write-up drafting), bolt.new (version 2), Cursor with Grok 4.7 (version 3)
 
-This assignment took me about **TODO** hours to do. 
+This assignment took me about 6.5 hours to do. 
 
 
 ## App Concept 
@@ -37,7 +37,6 @@ AI app generation platform: Claude Code（在 week7 应用的基础上补齐功�
 Tech Stack: 后端 Python + FastAPI；前端原生 HTML / CSS / JavaScript（无框架、无构建工具）
 Persistence: SQLite（文件 data/app.db，路径可用环境变量 DATABASE_PATH 修改）
 Frameworks/Libraries Used: FastAPI, Uvicorn, SQLAlchemy, Pydantic, python-dotenv；测试用 pytest + httpx
-(Optional but recommended) Screenshots of core flows: TODO
 
 说明：页面上的 Action Items 和 extract 功能沿用自 week7，不属于本应用的核心功能。
 
@@ -85,7 +84,6 @@ AI app generation platform: bolt.new（免费版；初始 prompt 见 prompt.md�
 Tech Stack: 前端 React + TypeScript（Vite）；没有自写后端（BaaS），前端用 supabase-js 直连 Supabase
 Persistence: Supabase（托管的 Postgres）；表结构、约束、RLS 都在 supabase/migrations/ 的 SQL 里
 Frameworks/Libraries Used: React 18, Vite, @supabase/supabase-js, Tailwind CSS（Bolt 模板自带）
-(Optional but recommended) Screenshots of core flows: TODO
 
 说明：
 - 没有登录，所有访客共享同一份笔记；数据库开了 RLS，对 anon 角色放行增删改查。
@@ -138,7 +136,6 @@ AI app generation platform: Cursor（Agent 模式，模型 Grok 4.7；初始 pro
 Tech Stack: Django 全栈，服务端渲染模板；交互用 htmx 加一小段原生 JS（无构建工具，不需要 Node）
 Persistence: SQLite（文件 db.sqlite3，表结构和约束由 Django migration 创建）
 Frameworks/Libraries Used: Django 6.1, htmx 2.0.4（CDN）；测试用 Django 自带的 test runner
-(Optional but recommended) Screenshots of core flows: TODO
 
 说明：
 - 三个版本最本质的区别是"HTML 在哪里生成"：v1 是浏览器里的原生 JS，v2 是浏览器里的 React，
